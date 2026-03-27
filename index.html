@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Developer Portfolio</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #e9e2d6;
+      --card: #fcf8f3;
+      --accent: #f29ac0;
+      --dark: #2a2a2a;
+      --muted: #6b6b6b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero-img {
+      width: 90%;
+      max-width: 420px;
+      margin: 2.5rem auto;
+      display: block;
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    /* BIG DESKTOP LOOK */
+    @media (min-width:1024px) {
+      .hero-img {
+        max-width: 600px;
+        /* BIG image */
+        margin-top: 3rem;
+      }
+    }
+
+    /* EXTRA LARGE SCREENS */
+    @media (min-width:1400px) {
+      .hero-img {
+        max-width: 680px;
+        /* REALLY BIG */
+      }
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 4rem 2rem;
+    }
+
+
+
+
+    .note {
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .note.one {
+      top: 15%;
+      left: 10%;
+      transform: rotate(-6deg);
+    }
+
+    .note.two {
+      bottom: 18%;
+      right: 12%;
+      transform: rotate(4deg);
+    }
+
+    /* ---------- SECTIONS ---------- */
+    .section {
+      padding: 4rem 6vw;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+      transition: 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+
+
+
+    /* ---------- SKILLS ---------- */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .skill {
+      background: #fff;
+      padding: 0.7rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ---------- CONTACT ---------- */
+.contact-container{
+  max-width:500px;
+  margin:auto;
+  text-align:center;
+}
+
+.contact-text{
+  font-size:1.1rem;
+  margin-bottom:20px;
+}
+
+.contact-form{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-family:'Poppins', sans-serif;
+}
+
+.contact-form button{
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:#4f46e5;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.contact-form button:hover{
+  background:#3730a3;
+}
+
+.contact-links{
+  margin-top:20px;
+}
+
+.contact-links a{
+  margin:0 10px;
+  text-decoration:none;
+  color:#4f46e5;
+  font-weight:500;
+}
+    /* ---------- FOOTER ---------- */
+    footer {
+      text-align: center;
+      padding: 3rem;
+      color: var(--muted);
+    }
+.contact-links{
+  margin-top:20px;
+  display:flex;
+  justify-content:center;
+  gap:15px;
+}
+
+.contact-links a{
+  text-decoration:none;
+  padding:10px 20px;
+  border-radius:8px;
+  background:#f82fb9;
+  color:white;
+  font-weight:500;
+  font-family:'Poppins', sans-serif;
+  transition:0.3s;
+}
+
+.contact-links a:hover{
+  background:#edaede;
+  transform:translateY(-2px);
+  box-shadow:0 5px 12px rgba(0,0,0,0.2);
+}
+    /* ===============================
+   MOBILE RESPONSIVE FIXES
+================================ */
+
+    /* Phones */
+    @media (max-width:768px) {
+
+      /* HERO */
+      .hero {
+        min-height: auto;
+        padding: 3rem 1.5rem;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        line-height: 1.1;
+      }
+
+      .hero-img {
+        max-width: 300px;
+        margin: 2rem auto;
+      }
+
+      .note.one,
+      .note.two {
+        display: none;
+        /* hide floating notes on mobile */
+      }
+
+      /* SECTIONS */
+      .section {
+        padding: 3rem 1.5rem;
+      }
+
+      /* STATEMENT */
+      .statement {
+        font-size: 2rem;
+        padding: 3rem 1.5rem;
+      }
+
+      /* CONTACT */
+      .contact {
+        padding: 2rem 1.5rem;
+      }
+
+      .contact a {
+        display: block;
+        width: 100%;
+        margin: 0.6rem 0;
+      }
+    }
+
+    /* Very small phones */
+    @media (max-width:420px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-img {
+        max-width: 260px;
+      }
+
+      .statement {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+
+<>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="note one">Hi, welcome to my portfolio.</span>
+    <span class="note two">Scroll to explore.</span>
+
+    <div>
+      <h1>WEB<br>DEVELOPER</h1>
+      <img class="hero-img" src="WhatsApp Image 2026-02-04 at 11.48.38 PM.jpeg" alt="">
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <h2 style="margin-bottom:1.5rem;">About Me</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Who I Am</h3>
+        <p>I’m a passionate web developer who loves building clean and interactive web experiences.</p>
+      </div>
+      <div class="card">
+        <h3>What I Do</h3>
+        <p>I specialize in frontend development with a focus on performance and responsiveness.</p>
+      </div>
+      <div class="card">
+        <h3>My Mission</h3>
+        <p>To create meaningful digital products that users enjoy using.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section">
+    <h2 style="margin-bottom:1.5rem;">Projects</h2>
+    <div class="grid">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800" alt="">
+        <h3>Portfolio Website</h3>
+        <p>A responsive personal portfolio built using HTML, CSS and JavaScript.</p>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800" alt="">
+        <h3>Landing Page</h3>
+        <p>A modern landing page with clean UI and strong typography.</p>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=800" alt="">
+        <h3>JavaScript App</h3>
+        <p>A simple interactive JavaScript project demonstrating DOM manipulation.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- SKILLS -->
+  <section class="section">
+    <h2 style="margin-bottom:1.5rem;">Skills</h2>
+    <div class="skills">
+      <span class="skill">HTML</span>
+      <span class="skill">CSS</span>
+      <span class="skill">JavaScript</span>
+    </div><br> <span class="skill">Git & GitHub</span>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section">
+  <h2 style="margin-bottom:2rem;">Contact Me</h2>
+
+  <div class="contact-container">
+
+    <p class="contact-text">Let's work together 🚀</p>
+
+    <!-- Feedback Form -->
+    <form id="contactForm" class="contact-form">
+      
+      <input type="text" name="name" placeholder="Your Name" required>
+
+      <input type="email" name="email" placeholder="Your Email" required>
+
+      <textarea name="message" rows="5" placeholder="Send your feedback..." required></textarea>
+
+      <button type="submit">Send Message</button>
+
+    </form>
+
+    <!-- Social Links -->
+    <div class="contact-links">
+      <a href="mailto:25bcla10@kristujayanti.com">Email</a>
+      <a href="https://github.com/Augustina2006" target="_blank">GitHub</a>
+    </div>
+
+  </div>
+</section>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDyVmGpMv_KZkBwys6rxTiEJw-eH28QpaQ",
+  authDomain: "augestena.firebaseapp.com",
+  databaseURL: "https://augestena-default-rtdb.firebaseio.com",
+  projectId: "augestena",
+  storageBucket: "augestena.firebasestorage.app",
+  messagingSenderId: "541210701659",
+  appId: "1:541210701659:web:771d33e5b749afa71df47e",
+  measurementId: "G-YJS7CTHDY0"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// Form Submit
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.querySelector('input[name="name"]').value;
+  const email = document.querySelector('input[name="email"]').value;
+  const message = document.querySelector('textarea[name="message"]').value;
+
+  // Save to Firebase
+  push(ref(db, "messages/"), {
+    name: name,
+    email: email,
+    message: message
+  });
+
+  alert("Message sent successfully 🚀");
+
+  document.getElementById("contactForm").reset();
+});
+</script>
+
+
+
+</body>
+
+</html>
